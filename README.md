@@ -1,61 +1,84 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+Plataforma de Nutrición y Seguimiento de Pacientes
+Descripción del Proyecto
+Este proyecto es una plataforma web personalizada, desarrollada con Laravel, para facilitar el seguimiento de pacientes por parte de médicos nutricionistas. La aplicación permite a los profesionales de la salud gestionar a sus pacientes de manera segura y eficiente, así como visualizar y descargar archivos relacionados con su progreso.
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+El desarrollo se enfoca en la usabilidad, la seguridad y la escalabilidad, con el objetivo de soportar hasta 100 usuarios activos de manera óptima.
 
-## About Laravel
+Funcionalidades Clave
+Sistema de Autenticación de Usuarios: Acceso seguro para cada médico mediante un sistema de login y registro.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Gestión de Pacientes: Los médicos pueden crear, ver y gestionar a sus pacientes.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Carga de Archivos: Posibilidad de subir documentos PDF e imágenes para el seguimiento de cada paciente (pendiente de implementación).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Visualización y Descarga de Archivos: Los médicos pueden ver y descargar los archivos, sin permisos de edición o eliminación (pendiente de implementación).
 
-## Learning Laravel
+Requisitos del Sistema
+Para ejecutar este proyecto de manera local, asegúrate de tener instalados los siguientes componentes:
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+PHP: Versión 8.1 o superior
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+Composer: Gestor de dependencias de PHP
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Node.js y npm: Para la compilación de los assets de frontend
 
-## Laravel Sponsors
+Base de Datos: MySQL o PostgreSQL
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Git: Sistema de control de versiones
 
-### Premium Partners
+Instalación del Proyecto
+Sigue estos pasos para poner el proyecto en marcha:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Clonar el repositorio:
 
-## Contributing
+Bash
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+git clone https://github.com/tu-usuario/nutricion-plataforma.git
+cd nutricion-plataforma
+Instalar dependencias de PHP:
 
-## Code of Conduct
+Bash
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+composer install
+Configurar el entorno:
+Copia el archivo de variables de entorno y genera una clave de aplicación:
 
-## Security Vulnerabilities
+Bash
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+cp .env.example .env
+php artisan key:generate
+Abre el archivo .env y configura la conexión a tu base de datos.
 
-## License
+Ejecutar migraciones de la base de datos:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Bash
+
+php artisan migrate
+Instalar y compilar dependencias de frontend:
+
+Bash
+
+npm install
+npm run dev
+Iniciar el servidor de desarrollo:
+
+Bash
+
+php artisan serve
+Flujo de Trabajo y Buenas Prácticas
+Hemos iniciado este proyecto siguiendo un flujo de trabajo profesional, utilizando Git para el control de versiones y creando commits descriptivos.
+
+Ramas: Por ahora, estamos trabajando en la rama main, pero en un futuro se podrían implementar ramas de características (feature/) para un desarrollo más organizado.
+
+Commits: Cada commit refleja una funcionalidad o corrección específica, siguiendo la convención:
+
+feat: Nueva funcionalidad
+
+fix: Corrección de un error
+
+docs: Cambios en la documentación
+
+refactor: Refactorización de código
+
+Licencia
+Este proyecto está bajo la licencia MIT.

@@ -4,7 +4,10 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Patient;
+use App\Models\File;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Requests\StorePatientRequest;
+use Illuminate\Support\Facades\Storage;
 
 class PatientController extends Controller
 {
@@ -13,12 +16,8 @@ class PatientController extends Controller
      */
     public function index()
     {
-        // Esto le dice al editor y a PHP que el usuario existe y es un objeto.
         $user = Auth::user();
-
-        // Ahora puedes acceder a la propiedad sin advertencias.
         $patients = $user->patients;
-
         return view('patients.index', compact('patients'));
     }
 
@@ -27,46 +26,50 @@ class PatientController extends Controller
      */
     public function create()
     {
-        //
+        return view('patients.create');
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StorePatientRequest $request)
     {
-        //
+        $validatedData = $request->validated();
+        $fileData = null;
+
+        if ($request->hasFile('file') && $request->file('file')->isValid()) {
+            $filePath = $request->file('file')->store('patients', 'public');
+
+            $fileData = [
+                'file_path' => $filePath,
+                'file_name' => $request->file('file')->getClientOriginalName(),
+                'mime_type' => $request->file('file')->getMimeType(),
+            ];
+        }
+
+        unset($validatedData['file']);
+        $validatedData['user_id'] = Auth::id();
+
+        $patient = Patient::create($validatedData);
+
+        if ($fileData) {
+            $patient->files()->create($fileData);
+        }
+
+        return redirect()->route('patients.index')->with('success', 'Paciente y archivo creados correctamente.');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Patient $patient)
     {
-        //
+        if (Auth::id() !== $patient->user_id) {
+            abort(403, 'Acceso no autorizado.');
+        }
+
+        return view('patients.show', compact('patient'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
-    }
+    // Los métodos edit, update y destroy han sido eliminados para cumplir con los requisitos del bid.
 }

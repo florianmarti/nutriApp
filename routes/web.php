@@ -3,16 +3,25 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PatientController;
+use App\Http\Controllers\FileController;
+use Illuminate\Support\Facades\Auth;
 
 Route::get('/', function () {
-    return view('welcome');
+    if (Auth::check()) {
+        return redirect()->route('patients.index');
+    }
+    return view('auth.login');
 });
 
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-Route::resource('patients', PatientController::class)->middleware(['auth']);
+Route::resource('patients', PatientController::class)
+    ->only(['index', 'create', 'store', 'show'])
+    ->middleware(['auth']);
+
+Route::get('/files/{file}', [FileController::class, 'show'])->name('files.show')->middleware(['auth']);
 
 
 Route::middleware('auth')->group(function () {
